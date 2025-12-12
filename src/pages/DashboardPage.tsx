@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useProjects } from '../contexts/ProjectContext';
 import Layout from '../components/Layout';
@@ -10,7 +10,7 @@ export default function DashboardPage() {
   const [showNewProjectModal, setShowNewProjectModal] = useState(false);
   const [newProjectTitle, setNewProjectTitle] = useState('');
 
-  const handleCreateProject = (e: React.FormEvent) => {
+  const handleCreateProject = (e: FormEvent) => {
     e.preventDefault();
     if (newProjectTitle.trim()) {
       const project = createProject(newProjectTitle.trim());
